@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0b0b0b;
+  color:white;
+}
+
+header{
+  text-align:center;
+  padding:20px;
+  font-size:28px;
+  border-bottom:1px solid #222;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+  padding:20px;
+}
+
+.card{
+  background:#111;
+  border:1px solid #222;
+  border-radius:12px;
+  overflow:hidden;
+  text-align:center;
+}
+
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+.info{
+  padding:10px;
+}
+
+.price{
+  color:#00ff88;
+  font-weight:bold;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  background:black;
+  color:white;
+  border:1px solid white;
+}
+
+button:hover{
+  background:white;
+  color:black;
+}
+
+.cart{
+  text-align:center;
+  padding:20px;
+  border-top:1px solid #222;
+}
+
+ul{
+  list-style:none;
+  padding:0;
+}
+</style>
+</head>
+
+<body>
+
+<header>BANDI BRIM 🧢🔥</header>
+
+<div class="grid">
+
+  <div class="card">
+    <img src="gorra1.jpg.jpeg">
+    <div class="info">
+      <h3>Gorra Tactical</h3>
+      <div class="price">$25</div>
+      <button onclick="add('Gorra Tactical',25)">Agregar</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="cart">
+  <h2>Carrito 🛒</h2>
+  <ul id="list"></ul>
+  <h3 id="total">Total: $0</h3>
+  <button onclick="buy()">Comprar por WhatsApp</button>
+</div>
+
+<script>
+let cart=[];
+
+function add(name,price){
+  cart.push({name,price});
+  render();
+}
+
+function render(){
+  let list=document.getElementById("list");
+  let total=document.getElementById("total");
+
+  list.innerHTML="";
+  let sum=0;
+
+  cart.forEach(i=>{
+    sum+=i.price;
+    let li=document.createElement("li");
+    li.textContent=i.name+" - $"+i.price;
+    list.appendChild(li);
+  });
+
+  total.innerText="Total: $"+sum;
+}
+
+function buy(){
+  if(cart.length===0){
+    alert("Carrito vacío 😅");
+    return;
+  }
+
+  let phone="50765270109"; // 👈 CAMBIA ESTO
+
+  let text="Hola, quiero comprar:\n";
+
+  cart.forEach(i=>{
+    text+= "- "+i.name+" $"+i.price+"\n";
+  });
+
+  let url="https://wa.me/"+phone+"?text="+encodeURIComponent(text);
+
+  window.open(url,"_blank");
+}
+</script>
+
+</body>
+</html>
